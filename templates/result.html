@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Case Result Details</title>
+</head>
+<body>
+    <h1>Case Details</h1>
+
+    <h2>Petitioners & Advocates</h2>
+    <ul>
+        {% if data.petitioners %}
+            {% for petitioner in data.petitioners %}
+                <li>{{ petitioner }}</li>
+            {% endfor %}
+        {% else %}
+            <li>No petitioners data found.</li>
+        {% endif %}
+    </ul>
+
+    <h2>Respondents & Advocates</h2>
+    <ul>
+        {% if data.respondents %}
+            {% for respondent in data.respondents %}
+                <li>{{ respondent }}</li>
+            {% endfor %}
+        {% else %}
+            <li>No respondents data found.</li>
+        {% endif %}
+    </ul>
+
+    <h2>Filing Date</h2>
+    <p>{{ data.filing_date or "Not available" }}</p>
+
+    <h2>Next Hearing Date</h2>
+    <p>{{ data.next_hearing_date or "Not available" }}</p>
+
+    <h2>Order / Judgment PDFs</h2>
+    <ul>
+        {% if data.pdf_links %}
+            {% for full_pdf_url in data.pdf_links %}
+                <li><a href="{{ pdf_url }}" target="_blank">Download PDF</a></li>
+            {% endfor %}
+        {% else %}
+            <li>No PDF links found.</li>
+        {% endif %}
+    </ul>
+
+</body>
+</html>

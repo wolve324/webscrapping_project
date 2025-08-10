@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Enter CAPTCHA</title>
+</head>
+<body>
+    <h2>Please solve the CAPTCHA below</h2>
+    <img src="{{ captcha_img_url }}" alt="CAPTCHA Image" style="max-width:300px; margin-bottom:20px;" /><br />
+    <form method="post">
+        <input type="text" name="captcha_solution" required autofocus />
+        <input type="submit" value="Submit CAPTCHA" />
+    </form>
+</body>
+</html>
